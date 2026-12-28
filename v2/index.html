@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru" data-l="ru"><head><meta charset="utf-8">
+<title>Макет сайта Pewny Remont, версия 2</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#182328;--mut:#56625f;--paper:#f5f4f0;--yel:#f5d234;--blue:#2b6786;--line:#d5dad7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 "DM Sans",Arial,sans-serif;overflow-x:clip}
+.tr{display:none}html[data-l=ru] .tr[lang=ru],html[data-l=pl] .tr[lang=pl],html[data-l=uk] .tr[lang=uk],html[data-l=en] .tr[lang=en]{display:inline}
+img{display:block;width:100%;object-fit:cover}
+h1,h2,h3{font-family:Manrope,Arial,sans-serif;font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,4.6vw,60px)}h2{font-size:clamp(28px,3.4vw,44px)}h3{font-size:20px;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+.b{padding:clamp(48px,6vw,88px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.paper{background:var(--paper)}.dark{background:var(--ink);color:#fff}
+.lead{color:var(--mut);max-width:62ch;margin-top:14px}.dark .lead{color:#c6d0cd}
+button,input{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 26px;border:0;background:var(--yel);color:var(--ink);font:800 16px Manrope,Arial,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:#e9c31c}.btn.o{background:none;box-shadow:inset 0 0 0 1.5px currentColor}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.note{background:#e3edf2;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:7px max(5vw,16px);font-size:13px}
+.lang{display:flex;flex:none}.lang button{border:1px solid var(--blue);background:#fff;min-width:44px;padding:0;min-height:44px;cursor:pointer;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--blue);color:#fff}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px max(5vw,16px);display:flex;align-items:center;gap:26px}
+header img{width:44px;height:55px;object-fit:contain}
+nav{display:flex;gap:24px;margin-left:auto;font-weight:500}nav a{text-decoration:none;padding:10px 0}nav a:hover{text-decoration:underline}
+header .btn{min-height:46px;padding:10px 18px;font-size:15px}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:var(--paper)}
+.hero>div{padding:clamp(28px,5vw,72px) clamp(20px,4vw,64px) clamp(28px,5vw,72px) max(5vw,16px);align-self:center}
+.hero .sub{font-size:18px;color:var(--mut);margin:18px 0 24px;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}.under{font-size:14px;color:var(--mut);margin-top:10px}
+.pr{list-style:none;margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:14px;line-height:1.35}
+.pr b{display:block;font:800 19px/1.2 Manrope,Arial,sans-serif}
+figure{margin:0;position:relative}.hero figure img{height:100%;min-height:300px}
+figcaption{position:absolute;left:0;bottom:0;background:#fff;padding:10px 16px;font-size:14px}
+.calc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);margin-top:30px;border:1px solid var(--line);background:#fff}
+.q{padding:clamp(20px,3vw,40px);min-height:440px;display:flex;flex-direction:column}
+.bar{height:6px;background:#e4e8e5;margin:10px 0 24px}.bar i{display:block;height:100%;background:var(--yel);transition:width .25s}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+.opts button{background:#fff;border:1.5px solid var(--line);padding:14px 16px;text-align:left;cursor:pointer;min-height:58px;font-weight:500;line-height:1.3}
+.opts button:hover{border-color:var(--ink)}.opts button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink);background:#fdf7d9}
+.area{font:800 54px/1 Manrope,Arial,sans-serif;margin:26px 0 14px}input[type=range]{width:100%;height:44px;accent-color:var(--ink)}
+.nav2{margin-top:auto;padding-top:24px;display:flex;justify-content:space-between;gap:12px}
+.lnk{background:none;border:0;text-decoration:underline;cursor:pointer;min-height:44px;padding:0}
+.side{background:var(--ink);color:#fff;padding:clamp(20px,3vw,36px)}.side dl{margin:18px 0 0}.side div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #40504f;padding:11px 0}
+.side dt{color:#b9c6c3}.side dd{margin:0;text-align:right;font-weight:700}
+
+form{background:var(--paper);padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}form>*{grid-column:1/-1}form label{grid-column:auto;font-size:14px;font-weight:700}
+form input{display:block;width:100%;height:50px;border:1.5px solid #9aa5a1;background:#fff;padding:0 12px;margin-top:4px;font-size:16px}
+.err{color:#a3141f;font-weight:700;font-size:14px}.err:empty{display:none}
+.works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:30px}.works article{background:#fff}.works article img{height:220px}
+.works .t{padding:20px}.works li{margin:4px 0}.works ul{padding-left:18px;margin:12px 0 0;font-size:15px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:20px}.ba img{height:clamp(190px,30vw,380px)}
+.inc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 32px;margin-top:32px}.inc div{border-top:1px solid var(--line);padding-top:18px}.inc p{color:var(--mut);margin-top:6px}.big{font-size:26px}.nx{padding-left:22px;font-size:18px}.nx li{margin:10px 0}
+.prom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:34px}.prom b{display:block;font:800 23px/1.2 Manrope,Arial,sans-serif;color:var(--yel);margin-bottom:8px}.prom div{border-top:1px solid #5a6a69;padding-top:18px}
+.rev{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}.rev blockquote{margin:0;background:var(--paper);padding:26px}.rev p{font-size:18px;line-height:1.5}.rev footer{background:none;color:var(--ink);padding:16px 0 0;font-size:15px;font-weight:700}
+.steps{list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}.steps li{border-top:5px solid var(--yel);padding-top:14px}.steps small{display:block;font-size:14px;color:var(--blue);font-weight:700;margin-bottom:4px}
+.steps p{font-size:15px;color:var(--mut);margin-top:6px}
+.team{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}.team>img{height:100%;max-height:460px}.team dt{font-weight:700;margin-top:18px}.team dd{margin:2px 0 0;color:var(--mut)}
+details{border-bottom:1px solid var(--line)}summary{padding:18px 0;font:800 18px/1.3 Manrope,Arial,sans-serif;cursor:pointer}details p{padding:0 0 20px;max-width:70ch}
+.end{background:var(--yel)}.end .btn{background:var(--ink);color:#fff}.end .btn.o{background:none;color:var(--ink)}.end .acts{margin-top:24px}.end .lead{color:var(--ink)}
+footer{background:var(--ink);color:#c6d0cd;padding:32px max(5vw,16px);font-size:14px}footer .in{display:flex;flex-wrap:wrap;gap:10px 26px}
+.dock{display:none}#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:14px 20px;z-index:9;width:max-content;max-width:90vw}#toast[hidden]{display:none}
+@media(max-width:1000px){nav{display:none}header .btn{margin-left:auto}.prom{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+.hero,.calc,.works,.rev,.team{grid-template-columns:minmax(0,1fr)}.hero>div{padding:22px 16px 24px}.hero .sub{font-size:16px;margin:12px 0 18px}.hero .acts .btn{width:100%}.hero .acts .o{display:none}.pr{margin-top:16px;padding-top:14px;font-size:13px;gap:10px}.pr b{font-size:16px}
+.hero figure img{height:260px;min-height:0}.side{order:-1;display:none}.q{min-height:0}
+form{grid-template-columns:minmax(0,1fr);padding:16px}.inc{grid-template-columns:minmax(0,1fr);gap:20px}
+.dock{display:grid;grid-template-columns:minmax(0,1fr) auto;position:sticky;bottom:0;z-index:6;background:#fff;padding:8px 16px;gap:8px;border-top:1px solid var(--line)}.dock .btn{min-height:48px;padding:8px 16px;font-size:15px}
+}
+@media(max-width:480px){.steps,.prom{grid-template-columns:minmax(0,1fr)}header{gap:10px}}
+
+.hero2{position:relative;background:var(--ink);color:#fff;isolation:isolate}
+.hero2>img{position:absolute;inset:0;height:100%;object-position:60% 30%;z-index:-2}
+.hero2:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,24,28,.9),rgba(15,24,28,.62) 60%,rgba(15,24,28,.35))}
+.hero2 .in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,400px);gap:clamp(24px,5vw,72px);align-items:center;padding:clamp(40px,5vw,72px) max(5vw,16px);max-width:calc(1240px + 10vw)}
+.hero2 .sub{font-size:19px;margin-top:18px;max-width:42ch;color:#e6ebe9}
+.sf{background:#fff;color:var(--ink);padding:26px;grid-template-columns:minmax(0,1fr)}.sf h2{font-size:25px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:8px 14px;border:1.5px solid #9aa5a1;background:#fff;cursor:pointer;font-weight:500;font-size:15px}.chips button[aria-pressed=true]{border-color:var(--ink);background:#fdf7d9;box-shadow:inset 0 0 0 1px var(--ink)}
+.sf label{grid-column:1/-1}.sf .btn{width:100%}.sf .under{margin:0}
+.facts{background:var(--yel);padding:20px max(5vw,16px)}.facts ul{list-style:none;margin:auto;padding:0;max-width:1240px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px}.facts b{display:block;font:800 18px/1.25 Manrope,Arial,sans-serif}.facts li{font-size:15px;line-height:1.35}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}.nums b{display:block;font:800 clamp(46px,7vw,92px)/1 Manrope,Arial,sans-serif;letter-spacing:-.04em;color:var(--blue)}
+.vid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}.vid button{position:relative;border:0;padding:0;background:var(--ink);cursor:pointer;text-align:left;color:#fff}.vid img{aspect-ratio:4/5;opacity:.72}
+.vid i{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:74px;height:74px;border-radius:50%;background:var(--yel)}.vid i:after{content:"";position:absolute;left:29px;top:22px;border:15px solid transparent;border-left:23px solid var(--ink);border-right:0}
+.vid span.c{position:absolute;inset:auto 0 0;padding:44px 18px 18px;background:linear-gradient(transparent,rgba(10,18,21,.92));font-size:15px}.vid span.c b{display:block;font:800 19px/1.3 Manrope,Arial,sans-serif;margin-bottom:4px}
+.chat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}.chat>div{background:#dfe9ec;padding:20px;display:grid;gap:10px;align-content:start}.chat p{background:#fff;padding:11px 15px;border-radius:14px 14px 14px 3px;max-width:86%;justify-self:start}.chat p.me{background:#d8f0cf;border-radius:14px 14px 3px 14px;justify-self:end}.chat small{font-size:13px;color:#42504d}
+.srv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px}.srv button{border:0;padding:0;background:#fff;text-align:left;cursor:pointer;display:flex;flex-direction:column}.srv img{height:190px}.srv b{font:800 18px/1.3 Manrope,Arial,sans-serif;padding:16px 16px 4px}.srv span.g{padding:0 16px 18px;text-decoration:underline;font-size:15px;margin-top:auto}.srv button:hover b{text-decoration:underline}
+.ba+.works{margin-top:20px}
+.steps{grid-template-columns:repeat(4,minmax(0,1fr))}.steps small{font:800 30px/1 Manrope,Arial,sans-serif;margin-bottom:10px}
+.rights{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 34px}.rights li{border-top:1px solid #5a6a69;padding-top:16px;color:#d5dedb}.rights h3{color:var(--yel);margin-bottom:6px}
+.endg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(24px,5vw,72px);align-items:center}.end .sf .btn{background:var(--ink);color:#fff}
+.tel{font-weight:700;border:0;background:none;cursor:pointer;min-height:44px;white-space:nowrap;padding:0}
+.dock.off{visibility:hidden}
+@media(max-width:1000px){.srv,.rights,.steps{grid-template-columns:1fr 1fr}.tel{margin-left:auto}header .tel+.btn{margin-left:0}}
+@media(max-width:760px){.hero2 .in{grid-template-columns:minmax(0,1fr);padding:0;gap:0}.hero2 .t{padding:26px 16px 22px}.hero2 h1{font-size:31px}.hero2 .sub{font-size:16px;margin-top:10px}.hero2:before{background:linear-gradient(rgba(15,24,28,.72),rgba(15,24,28,.86))}.sf{padding:18px 16px 22px}.sf h2{font-size:22px}
+.facts ul{grid-template-columns:1fr 1fr}.nums{gap:12px;font-size:14px;line-height:1.35}.vid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding-right:16px}.vid button{flex:0 0 76%;scroll-snap-align:start}.chat,.endg{grid-template-columns:minmax(0,1fr)}header{gap:12px}header>.btn{padding:10px 14px}}
+@media(max-width:480px){.steps,.rights{grid-template-columns:minmax(0,1fr)}.srv{gap:12px}.srv img{height:120px}.srv b{font-size:16px;padding:12px 12px 4px}.srv span.g{padding:0 12px 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<div class="note"><span id="nt"></span><div class="lang"><button id="pl" aria-label="Polski">PL</button><button id="uk" aria-label="Українська">UA</button><button id="ru" aria-label="Русский">RU</button><button id="en" aria-label="English">EN</button></div></div>
+<div id="app"></div><div id="toast" role="status" hidden></div>
+<script src="../lang.js"></script>
+<script>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,LS=['pl','uk','ru','en'];
+const x=(pl,ru,uk,en)=>[['pl',pl],['ru',ru],['uk',uk],['en',en]].map(a=>`<span class="tr" lang="${a[0]}">${a[1]}</span>`).join('');
+const O=[t('Projekt wnętrza','Дизайн-проект'),t('Elektryka','Электрика'),t('Hydraulika','Сантехника'),t('Łazienka','Ванная'),t('Kuchnia','Кухня'),t('Ściany i sufity','Стены и потолки'),t('Podłogi i drzwi','Полы и двери'),t('Dobór i zakup materiałów','Подбор и закупка материалов'),t('Jeszcze nie wiem','Пока не знаю')];
+const Q=[
+ {h:t('Co remontujemy?','Что ремонтируем?'),s:t('Zakres','Объект'),o:[t('Nowe mieszkanie od dewelopera','Новая квартира от застройщика'),t('Mieszkanie z rynku wtórnego','Вторичное жильё'),t('Dom','Дом'),t('Tylko łazienka lub kuchnia','Только ванная или кухня')]},
+ {h:t('Jaka powierzchnia?','Какая площадь?'),s:t('Powierzchnia','Площадь')},
+ {h:t('Gdzie jest mieszkanie?','Где находится объект?'),s:t('Miejsce','Место'),o:[t('Warszawa: Śródmieście, Mokotów, Wola, Ochota, Żoliborz','Варшава: Средместье, Мокотув, Воля, Охота, Жолибож'),t('Warszawa: inne dzielnice','Варшава: другие районы'),t('Okolice Warszawy','Пригород Варшавы'),t('Inne miasto','Другой город')],k:[t('Warszawa, centrum','Варшава, центр'),t('Warszawa','Варшава'),t('Okolice Warszawy','Пригород'),t('Inne miasto','Другой город')]},
+ {h:t('Co trzeba zrobić?','Что нужно сделать?'),s:t('Prace','Работы'),o:O},
+ {h:t('Kiedy chcesz zacząć?','Когда хотите начать?'),s:t('Start','Начало'),o:[t('W ciągu miesiąca','В течение месяца'),t('Za 1–3 miesiące','Через 1–3 месяца'),t('Za 3–6 miesięcy','Через 3–6 месяцев'),t('Na razie się rozglądam','Пока присматриваюсь')]}];
+let S={step:0,a:[null,54,null,[],null],sent:false,l:'ru'};
+const val=i=>i===1?S.a[1]+' m²':i===3?(S.a[3].length?t('Wybrano: '+S.a[3].length,'Выбрано: '+S.a[3].length):'—'):S.a[i]===null?'—':(Q[i].k||Q[i].o)[S.a[i]];
+const works=[
+ {i:'c1',h:'64 m², '+t('Warszawa','Варшава'),r:t('Nowe mieszkanie','Новая квартира'),w:10,l:[t('Projekt, materiały, zabudowy','Проект, материалы, мебель под заказ'),t('Kuchnia i dwie łazienki','Кухня и две ванные')]},
+ {i:'c4',h:'92 m², Wrocław',r:t('Rynek wtórny','Вторичное жильё'),w:14,l:[t('Demontaż i nowe instalacje','Демонтаж и новые коммуникации'),t('Zmiana układu ścian','Перепланировка')]},
+ {i:'c3',h:'156 m², Łódź',r:t('Rynek wtórny','Вторичное жильё'),w:18,l:[t('Pełny remont z projektem','Полный ремонт с проектом'),t('Schody i zabudowy na wymiar','Лестница и мебель на заказ')]}];
+const faq=[[t('Czy cena może wzrosnąć?','Может ли цена вырасти?'),t('Za zakres z umowy płacisz kwotę z umowy. Dodatkowe prace wykonujemy dopiero po Twojej pisemnej zgodzie na cenę.','За работы из договора вы платите сумму из договора. Дополнительные работы начинаем только после вашего письменного согласия с ценой.')],[t('Jak płacę?','Как платить?'),t('Etapami. Kolejną płatność robisz po odbiorze zakończonego etapu.','Поэтапно. Следующий платёж после приёмки законченного этапа.')],[t('Co, jeśli termin się przesunie?','Что, если срок сдвинется?'),t('Data zakończenia jest w umowie. Jeśli coś wpływa na termin, dowiadujesz się od razu, z powodem i nową datą.','Дата окончания записана в договоре. Если что-то влияет на срок, вы узнаёте сразу, с причиной и новой датой.')],[t('Czy muszę sam kupować materiały?','Нужно ли самому покупать материалы?'),t('Nie. Dobieramy je z Tobą, zamawiamy i dostarczamy na miejsce.','Нет. Подбираем вместе с вами, заказываем и привозим.')],[t('Co po zakończeniu remontu?','Что после ремонта?'),t('Dostajesz 3 lata gwarancji. Zgłaszasz usterkę, ustalamy termin i naprawiamy.','Вы получаете 3 года гарантии. Сообщаете о дефекте, договариваемся о дате и исправляем.')]];
+
+const call=t('Zadzwoń','Позвонить');
+const free=x('Bezpłatna wycena','Бесплатный расчёт','Безкоштовний розрахунок','Free quote');
+const ttl=x('Bezpłatna wycena remontu','Бесплатный расчёт ремонта','Безкоштовний розрахунок ремонту','Free renovation quote');
+const kinds=[x('Mieszkanie','Квартира','Квартира','Flat'),x('Dom','Дом','Будинок','House'),x('Łazienka lub kuchnia','Ванная или кухня','Ванна або кухня','Bathroom or kitchen')];
+const form=()=>`<form class="sf" novalidate><h2>${ttl}</h2><div class="chips" role="group">${kinds.map((k,i)=>`<button type="button" aria-pressed="false" data-k="${i}">${k}</button>`).join('')}</div><label>${t('Imię','Имя')}<input autocomplete="off"></label><label>${t('Telefon','Телефон')}<input type="tel" class="tl" autocomplete="off"></label><p class="err" role="alert"></p><button class="btn">${t('Zamów wycenę','Получить расчёт')}</button><p class="under">${x('Zadzwonimy i umówimy spotkanie. Bez zobowiązań.','Позвоним и договоримся о встрече. Ни к чему не обязывает.','Зателефонуємо й домовимося про зустріч. Без зобов’язань.','We will call and arrange a meeting. No obligation.')}</p></form>`;
+const facts=[[t('3 lata','3 года'),x('gwarancji na piśmie','гарантии письменно','гарантії письмово','written guarantee')],[t('Etapami','По этапам'),t('płacisz po odbiorze','платите после приёмки')],[t('1 umowa','1 договор'),x('projekt, materiały i ekipa','проект, материалы и бригада','проєкт, матеріали й бригада','design, materials and crew')],[x('Co tydzień','Каждую неделю','Щотижня','Every week'),x('zdjęcia z budowy','фото с объекта','фото з об’єкта','photos from the site')]];
+const nums=[['000',x('oddanych remontów','сданных объектов','зданих об’єктів','completed projects')],['00',x('lat na rynku','лет на рынке','років на ринку','years in business')],['0,0',x('ocena w Google','оценка в Google','оцінка в Google','Google rating')]];
+const vids=[['hero',x('„Bałam się, że ekipa zniknie”','«Боялась, что бригада пропадёт»','«Боялася, що бригада зникне»','“I was afraid the crew would vanish”'),'Anna, Mokotów, 64 m²'],['c4',x('„Remont zrobiłem z zagranicy”','«Сделал ремонт из-за границы»','«Зробив ремонт з-за кордону»','“I renovated from abroad”'),'Piotr, Wola, 48 m²'],['c1',x('„Najpierw odbiór, potem płatność”','«Сначала приёмка, потом оплата»','«Спершу приймання, потім оплата»','“Handover first, payment after”'),'Marta, Ursynów, 72 m²']];
+const chats=[[['me',x('Dzień dobry! Płytki w łazience gotowe, wysyłam zdjęcia.','Добрый день! Плитка в ванной готова, отправляю фото.','Добрий день! Плитка у ванній готова, надсилаю фото.','Hello! The bathroom tiles are done, sending photos.')],['',x('Super, wygląda lepiej niż w projekcie!','Супер, выглядит лучше, чем в проекте!','Супер, виглядає краще, ніж у проєкті!','Great, it looks better than the design!')]],[['',x('Odebraliśmy klucze. Dziękujemy, wszystko na czas.','Получили ключи. Спасибо, всё в срок.','Отримали ключі. Дякуємо, усе вчасно.','We got the keys. Thank you, all on time.')],['me',x('Dziękujemy za zaufanie! Gwarancja jest w teczce z umową.','Спасибо за доверие! Гарантия в папке с договором.','Дякуємо за довіру! Гарантія в папці з договором.','Thank you for your trust! The guarantee is in your contract folder.')]]];
+const srv=[['c2',0],['c4',1],['c3',2],['c1',3]];
+const steps=[[t('Krótka rozmowa','Короткий звонок'),x('Pytamy o mieszkanie i umawiamy termin.','Спрашиваем про квартиру и назначаем время.','Питаємо про квартиру й призначаємо час.','We ask about your home and set a time.')],[x('Spotkanie i kosztorys','Встреча и смета','Зустріч і кошторис','Meeting and quote'),x('Liczymy koszt pod Twoje mieszkanie.','Считаем стоимость под вашу квартиру.','Рахуємо вартість під вашу квартиру.','We work out the cost for your home.')],[t('Remont','Ремонт'),x('Koordynator pilnuje ekipy, Ty dostajesz zdjęcia.','Координатор следит за бригадой, вы получаете фото.','Координатор стежить за бригадою, ви отримуєте фото.','The coordinator runs the crew, you get photos.')],[t('Odbiór i gwarancja','Приёмка и гарантия'),x('Sprawdzasz każdy etap i odbierasz klucze.','Проверяете каждый этап и получаете ключи.','Перевіряєте кожен етап і отримуєте ключі.','You check every stage and get the keys.')]];
+const rights=[[x('Znać cenę przed startem','Знать цену до начала работ','Знати ціну до початку робіт','Know the price before we start'),t('Za uzgodniony zakres płacisz uzgodnioną kwotę.','За согласованные работы платите согласованную сумму.')],[x('Znać datę zakończenia','Знать дату окончания','Знати дату завершення','Know the finish date'),t('Data startu i data zakończenia, bez „około”.','Дата начала и дата окончания, без «примерно».')],[x('Płacić po odbiorze etapu','Платить после приёмки этапа','Платити після приймання етапу','Pay after each stage'),t('Najpierw odbierasz etap, potem płacisz za kolejny.','Сначала принимаете этап, потом платите за следующий.')],[x('Widzieć, co się dzieje','Видеть, что происходит','Бачити, що відбувається','See what is happening'),t('Zdjęcia z budowy co tydzień.','Каждую неделю фото с объекта.')],[x('Mieć jedną osobę do kontaktu','Иметь одного человека на связи','Мати одну людину на зв’язку','Have one contact person'),t('Nie musisz sam umawiać ekip i pilnować dostaw.','Вам не нужно самому искать бригады и следить за доставками.')],[x('Dostać gwarancję na piśmie','Получить гарантию письменно','Отримати гарантію письмово','Get a written guarantee'),x('3 lata na wykonane prace.','3 года на выполненные работы.','3 роки на виконані роботи.','3 years on completed work.')]];
+$('#app').innerHTML=`
+<header><a href="#top"><img src="../img/logo.png" alt="Pewny Remont"></a><nav><a href="#opinie">${x('Opinie','Отзывы','Відгуки','Reviews')}</a><a href="#prace">${t('Realizacje','Работы')}</a><a href="#prawa">${t('Gwarancje','Гарантии')}</a><a href="#pytania">${t('Pytania','Вопросы')}</a></nav><button class="tel call">${call}</button><a class="btn" href="#top">${free}</a></header>
+<main id="top"><section class="hero2"><img src="../img/team.jpg" alt=""><div class="in"><div class="t"><h1>${t('Remont pod klucz w Warszawie. Cena i termin zapisane w umowie.','Ремонт под ключ в Варшаве. Цена и срок записаны в договоре.')}</h1><p class="sub">${t('Projekt, materiały i ekipa w jednej umowie. Płacisz etapami.','Проект, материалы и бригада в одном договоре. Платите поэтапно.')}</p></div>${form()}</div></section>
+<section class="facts"><ul>${facts.map(f=>`<li><b>${f[0]}</b>${f[1]}</li>`).join('')}</ul></section>
+<section class="b" id="opinie"><div class="in"><h2>${x('Nam zaufano','Нам доверяют','Нам довіряють','Homeowners trust us')}</h2><div class="nums">${nums.map(n=>`<div><b>${n[0]}</b>${n[1]}</div>`).join('')}</div><p class="under">${x('W miejsce zer wpiszemy prawdziwe liczby.','Вместо нулей впишем настоящие цифры.','Замість нулів впишемо справжні цифри.','Real figures will replace the zeros.')}</p>
+<h3 style="margin-top:48px;font-size:26px">${x('Klienci opowiadają w swoich mieszkaniach','Клиенты рассказывают в своих квартирах','Клієнти розповідають у своїх квартирах','Clients talk in their own homes')}</h3><p class="lead">${t('Przykładowe opinie do makiety. Zastąpimy je prawdziwymi.','Примеры отзывов для макета. Заменим настоящими.')}</p>
+<div class="vid">${vids.map(v=>`<button class="play"><img src="../img/${v[0]}.jpg" alt=""><i></i><span class="c"><b>${v[1]}</b>${v[2]}</span></button>`).join('')}</div>
+<div class="chat">${chats.map(c=>`<div>${c.map(m=>`<p class="${m[0]}">${m[1]}</p>`).join('')}<small>${x('Przykład zrzutu rozmowy, bez danych klienta','Пример скрина переписки, без данных клиента','Приклад скрина листування, без даних клієнта','Sample chat screenshot, client details hidden')}</small></div>`).join('')}</div></div></section>
+<section class="b paper"><div class="in"><h2>${t('Co remontujemy?','Что ремонтируем?')}</h2><div class="srv">${srv.map(v=>`<button data-s="${v[1]}"><img src="../img/${v[0]}.jpg" alt=""><b>${Q[0].o[v[1]]}</b><span class="g">${t('Oblicz koszt','Рассчитать')}</span></button>`).join('')}</div></div></section>
+<section class="b" id="prace"><div class="in"><h2>${x('Nasze realizacje','Наши работы','Наші роботи','Our work')}</h2><p class="lead">${t('Metraż, czas i zakres prac przy każdej realizacji.','Метраж, срок и состав работ в каждом проекте.')}</p>
+<div class="ba"><figure><img src="../img/crew.jpg" alt="" loading="lazy"><figcaption>${t('W trakcie prac','Во время работ')}</figcaption></figure><figure><img src="../img/c2.jpg" alt="" loading="lazy"><figcaption>${t('Po remoncie','После ремонта')}</figcaption></figure></div>
+<div class="works">${works.map(w=>`<article class="paper"><img src="../img/${w.i}.jpg" alt="" loading="lazy"><div class="t"><h3>${w.h}</h3><p>${w.r}, ${t(w.w+' tygodni',w.w+' недель')}</p><ul>${w.l.map(y=>`<li>${y}</li>`).join('')}</ul></div></article>`).join('')}</div></div></section>
+<section class="b paper"><div class="in"><h2>${x('Cztery kroki do gotowego mieszkania','Четыре шага до готовой квартиры','Чотири кроки до готової квартири','Four steps to a finished home')}</h2><ol class="steps">${steps.map((s,i)=>`<li><small>${i+1}</small><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('')}</ol></div></section>
+<section class="b dark" id="prawa"><div class="in"><h2>${x('Masz prawo','Вы имеете право','Ви маєте право','You have the right to')}</h2><p class="lead">${x('Sześć zasad, które zapisujemy w umowie.','Шесть правил, которые мы записываем в договор.','Шість правил, які ми записуємо в договір.','Six rules we write into the contract.')}</p><ul class="rights">${rights.map(r=>`<li><h3>${r[0]}</h3>${r[1]}</li>`).join('')}</ul></div></section>
+<section class="b" id="calc"><div class="in"><h2>${x('Opisz swój remont dokładniej','Расскажите о ремонте подробнее','Розкажіть про ремонт докладніше','Tell us more about your project')}</h2><p class="lead">${t('Odpowiedz na 5 pytań. Menedżer zadzwoni, dopyta o szczegóły i umówi spotkanie z wyceną.','Ответьте на 5 вопросов. Менеджер позвонит, уточнит детали и назначит встречу с расчётом.')}</p><div class="calc"><div class="q" id="q" aria-live="polite"></div><aside class="side" id="side"></aside></div></div></section>
+<section class="b paper" id="pytania"><div class="in"><h2>${t('Pytania przed remontem','Вопросы перед ремонтом')}</h2><div style="margin-top:20px">${faq.map((f,i)=>`<details ${i?'':'open'}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></div></section>
+<section class="b end"><div class="in endg"><div><h2>${t('Dowiedz się, ile będzie kosztował Twój remont','Узнайте, сколько будет стоить ваш ремонт')}</h2><p class="lead">${x('Zostaw numer albo po prostu zadzwoń.','Оставьте номер или просто позвоните.','Залиште номер або просто зателефонуйте.','Leave your number or just call.')}</p><div class="acts"><button class="btn o call">${call}</button></div></div>${form()}</div></section></main>
+<footer><div class="in"><b>Pewny Remont</b><span>${t('Dane firmy','Реквизиты')}</span><span>${t('Polityka prywatności','Политика приватности')}</span><span>Instagram, Facebook, TikTok</span><span>${t('Kariera','Карьера')}</span><span>${t('Dla ekip','Для бригад')}</span></div></footer>
+<div class="dock off"><a class="btn" href="#top">${free}</a><button class="btn o call">${call}</button></div>`;
+const foc=()=>{const h=$('#q h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}const r=$('#q').getBoundingClientRect();if(r.top<70||r.top>innerHeight*.6)$('.calc').scrollIntoView()};
+function draw(move){
+ const i=S.step,q=Q[i];
+ $('#side').innerHTML=`<h3>${t('Twój remont','Ваш ремонт')}</h3><dl>${Q.map((x,j)=>`<div><dt>${x.s}</dt><dd>${j<i||S.a[j]!==null&&j!==1&&j!==3?val(j):'—'}</dd></div>`).join('')}</dl>`;
+ if(i<5){
+  const small=S.a[0]===3,mn=small?3:20,mx=small?30:200;
+  const body=i===1?`<div class="area"><span id="m">${S.a[1]}</span> m²</div><input id="area" type="range" min="${mn}" max="${mx}" value="${S.a[1]}" aria-label="m²">`:
+   `${i===3?`<p class="under">${t('Możesz wybrać kilka','Можно выбрать несколько')}</p>`:''}<div class="opts">${q.o.map((o,j)=>`<button data-o="${j}" aria-pressed="${i===3?S.a[3].includes(j):S.a[i]===j}">${o}</button>`).join('')}</div>`;
+  $('#q').innerHTML=`<p>${t(`Pytanie ${i+1} z 5`,`Вопрос ${i+1} из 5`)}</p><div class="bar"><i style="width:${(i+1)*20}%"></i></div><h3 style="font-size:26px">${q.h}</h3>${body}<div class="nav2">${i?`<button class="lnk" id="back">${t('Wstecz','Назад')}</button>`:'<span></span>'}${i===1||(i===3?S.a[3].length:S.a[i]!==null)?`<button class="btn" id="next">${t('Dalej','Дальше')}</button>`:''}</div>`;
+ }else{
+  $('#q').innerHTML=`${S.sent?`<h3 class="big">${t('Dziękujemy. Co dalej?','Спасибо. Что дальше?')}</h3><ol class="nx"><li>${t('Menedżer zadzwoni i dopyta o szczegóły.','Менеджер позвонит и уточнит детали.')}</li><li>${t('Umówimy spotkanie w wygodnym terminie.','Договоримся о встрече в удобное время.')}</li><li>${t('Na spotkaniu policzymy remont i pokażemy kosztorys.','На встрече посчитаем ремонт и покажем смету.')}</li></ol><p class="under">${t('To makieta: dane nie zostały wysłane.','Это макет: данные никуда не отправлены.')}</p>`:`<h3 class="big">${t('Gdzie zadzwonić z wyceną?','Куда позвонить с расчётом?')}</h3><p style="margin:10px 0 18px">${t('Menedżer zna już Twoje odpowiedzi, więc rozmowa będzie krótka.','Менеджер уже увидит ваши ответы, поэтому разговор будет коротким.')}</p><form id="f" novalidate><label for="nm">${t('Imię','Имя')}<input id="nm" autocomplete="off"></label><label for="ph">${t('Telefon','Телефон')}<input id="ph" type="tel" autocomplete="off"></label><p class="err" id="er" role="alert"></p><button class="btn">${t('Zamów wycenę','Получить расчёт')}</button><p class="under">${t('Bez zobowiązań.','Ни к чему не обязывает.')}</p></form>`}
+  <div class="nav2"><button class="lnk" id="back">${t('Zmień odpowiedzi','Изменить ответы')}</button><button class="lnk" id="again">${t('Zacznij od nowa','Начать заново')}</button></div>`;
+ }
+ if(move)foc();
+}
+const go=n=>{S.step=n;draw(true)};
+$('#q').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.o){const i=S.step,j=+b.dataset.o;if(i===3){const w=S.a[3];S.a[3]=j===8?(w.includes(8)?[]:[8]):w.includes(j)?w.filter(x=>x!==j):[...w.filter(x=>x!==8),j];draw();$(`#q [data-o="${j}"]`).focus({preventScroll:true});return}if(i===0){const was=S.a[0]===3;if(j===3&&!was)S.a[1]=6;if(j!==3&&was)S.a[1]=54}S.a[i]=j;go(i+1)}
+ else if(b.id==='next')go(S.step+1);else if(b.id==='back')go(S.step-1);else if(b.id==='again'){S.a=[null,54,null,[],null];S.sent=false;go(0)}});
+$('#q').addEventListener('input',e=>{if(e.target.id==='area'){S.a[1]=+e.target.value;$('#m').textContent=e.target.value}});
+$('#q').addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='f')return;if($('#ph').value.replace(/\D/g,'').length<9){$('#er').innerHTML=t('Wpisz numer telefonu, 9 cyfr.','Введите номер телефона, 9 цифр.');$('#ph').focus();return}S.sent=true;draw(true)});
+
+let tm;const toast=h=>{const b=$('#toast');b.innerHTML=h;b.hidden=false;clearTimeout(tm);tm=setTimeout(()=>b.hidden=true,3000)};
+$$('.call').forEach(b=>b.onclick=()=>toast(t('Tu będzie połączenie z numerem firmy','Здесь будет звонок на номер компании')));
+$$('.play').forEach(b=>b.onclick=()=>toast(x('Tu będzie wideo klienta','Здесь будет видео клиента','Тут буде відео клієнта','A client video will play here')));
+$$('.srv button').forEach(b=>b.onclick=()=>{const j=+b.dataset.s;S.sent=false;S.a[0]=j;S.a[1]=j===3?6:54;S.step=1;draw();$('#calc').scrollIntoView()});
+$$('.sf').forEach(f=>{f.onclick=e=>{const b=e.target.closest('[data-k]');if(b)f.querySelectorAll('[data-k]').forEach(y=>y.setAttribute('aria-pressed',y===b))};
+ f.onsubmit=e=>{e.preventDefault();const p=f.querySelector('.tl');if(!p)return;if(p.value.replace(/\D/g,'').length<9){f.querySelector('.err').innerHTML=t('Wpisz numer telefonu, 9 cyfr.','Введите номер телефона, 9 цифр.');p.focus();return}
+ f.innerHTML=`<h2 tabindex="-1">${x('Dziękujemy. Kiedy zadzwonić?','Спасибо. Когда позвонить?','Дякуємо. Коли зателефонувати?','Thank you. When should we call?')}</h2><div class="chips" role="group">${[x('Teraz','Сейчас','Зараз','Now'),x('Dziś po 17:00','Сегодня после 17:00','Сьогодні після 17:00','Today after 17:00'),x('Jutro rano','Завтра утром','Завтра вранці','Tomorrow morning')].map((k,i)=>`<button type="button" aria-pressed="${!i}" data-k="${i}">${k}</button>`).join('')}</div><p class="under">${t('To makieta: dane nie zostały wysłane.','Это макет: данные никуда не отправлены.')}</p>`;f.querySelector('h2').focus({preventScroll:true})}});
+new IntersectionObserver(e=>$('.dock').classList.toggle('off',e[0].isIntersecting)).observe($('.hero2 .sf'));
+const lang=l=>{S.l=l;root.dataset.l=l;root.lang=l;LS.forEach(y=>$('#'+y).setAttribute('aria-pressed',y===l))};
+LS.forEach(l=>$('#'+l).onclick=()=>lang(l));
+$('#nt').innerHTML=x('Makieta, wersja 2. Liczby, realizacje i opinie są przykładowe.','Макет, версия 2. Цифры, работы и отзывы условные.','Макет, версія 2. Цифри, роботи й відгуки умовні.','Mock-up, version 2. Figures, projects and reviews are examples.');
+lang(S.l);draw();
+}</script></body></html>
